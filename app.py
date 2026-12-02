@@ -13,7 +13,7 @@ import streamlit as st
 import tensorflow as tf
 from PIL import Image, ImageOps
 
-MODEL_DIR = "model.savedmodel"      # exactly as Teachable Machine exports it
+MODEL_DIR = "model.savedmodel/"      # exactly as Teachable Machine exports it
 LABELS_PATH = "labels.txt"
 
 st.set_page_config(page_title="Image Classifier", page_icon="🔎", layout="centered")
