@@ -42,7 +42,7 @@ def load_model():
 loaded = load_model()
 if loaded is None:
     st.error(
-        f"Could not find the folder `{MODEL_DIR}/` next to `app.py`.\n\n"
+        f"Could not find the folder `{MODEL_DIR}` next to `app.py`.\n\n"
         "Teachable Machine exports it inside `converted_savedmodel.zip`. Unzip it and commit "
         "the whole folder — `saved_model.pb` **and** `variables/` — keeping the name exactly "
         "as exported.",
