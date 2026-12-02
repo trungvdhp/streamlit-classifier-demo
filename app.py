@@ -23,8 +23,8 @@ st.set_page_config(page_title="Image Classifier", page_icon="🔎", layout="cent
 @st.cache_resource(show_spinner="Loading the model…")
 def load_model():
     """Loaded once per server. Without the cache this runs on every interaction."""
-    if not os.path.isdir(MODEL_DIR):
-        return None
+    #if not os.path.isdir(MODEL_DIR):
+        #return None
     model = tf.saved_model.load(MODEL_DIR)
     infer = model.signatures["serving_default"]
     in_name = list(infer.structured_input_signature[1].keys())[0]
