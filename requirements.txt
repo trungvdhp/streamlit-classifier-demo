@@ -1,0 +1,7 @@
+# Versions this app was tested with. Deploy on the same Python you developed on
+# (Streamlit Cloud: Advanced settings -> Python version; it defaults to 3.12).
+streamlit>=1.40
+tensorflow-cpu>=2.16        # tensorflow-cpu, not tensorflow: a fraction of the download
+pillow>=10.0
+numpy>=1.26
+pandas>=2.0
