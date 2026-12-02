@@ -13,7 +13,7 @@ import streamlit as st
 import tensorflow as tf
 from PIL import Image, ImageOps
 
-MODEL_DIR = "model.savedmodel/"      # exactly as Teachable Machine exports it
+MODEL_DIR = "model.savedmodel"      # exactly as Teachable Machine exports it
 LABELS_PATH = "labels.txt"
 
 st.set_page_config(page_title="Image Classifier", page_icon="🔎", layout="centered")
@@ -22,9 +22,6 @@ st.set_page_config(page_title="Image Classifier", page_icon="🔎", layout="cent
 # --------------------------------------------------------------------- model
 @st.cache_resource(show_spinner="Loading the model…")
 def load_model():
-    """Loaded once per server. Without the cache this runs on every interaction."""
-    #if not os.path.isdir(MODEL_DIR):
-        #return None
     model = tf.saved_model.load(MODEL_DIR)
     infer = model.signatures["serving_default"]
     in_name = list(infer.structured_input_signature[1].keys())[0]
@@ -42,7 +39,7 @@ def load_model():
 loaded = load_model()
 if loaded is None:
     st.error(
-        f"Could not find the folder `{MODEL_DIR}` next to `app.py`.\n\n"
+        f"Could not find the folder `{MODEL_DIR}/` next to `app.py`.\n\n"
         "Teachable Machine exports it inside `converted_savedmodel.zip`. Unzip it and commit "
         "the whole folder — `saved_model.pb` **and** `variables/` — keeping the name exactly "
         "as exported.",
